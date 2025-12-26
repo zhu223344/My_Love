@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My love 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+/* ---------------- พื้นหลังไล่สีเคลื่อนไหว ---------------- */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffc3d0, #ff9aa2);
+  background-size: 400% 400%;
+  animation: bgMove 15s ease infinite;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Itim', cursive;
+}
+
+/* ---------------- กล่องหลัก ---------------- */
+.box {
+  background: white;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 25px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+  z-index: 1;
+}
+
+h1 { color: #ff5c8a; margin-bottom: 15px; }
+p { color: #555; margin-bottom: 20px; font-size: 1.05rem; }
+
+/* ช่องใส่รหัส */
+.code-input {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.code-input input {
+  width: 45px;
+  height: 55px;
+  font-size: 1.5rem;
+  text-align: center;
+  border-radius: 10px;
+  border: 2px solid #ffb3c6;
+}
+
+.code-input input:focus {
+  outline: none;
+  border-color: #ff5c8a;
+}
+
+button {
+  background: #ff5c8a;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff2e63;
+  transform: scale(1.05);
+}
+
+.error {
+  color: #ff2e63;
+  margin-top: 10px;
+  display: none;
+}
+
+/* หน้าเซอร์ไพรส์หลายหน้า */
+.surprisePage {
+  display: none;
+}
+
+.profile {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ff8fa3;
+  margin-bottom: 15px;
+}
+
+/* ---------------- หัวใจลอย ---------------- */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  50% { transform: translateY(50vh) rotate(180deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- หน้าใส่รหัส -->
+<div class="box" id="lockPage">
+  <h1>your baby give for you 
+   <img src="https://scontent.fbkk12-4.fna.fbcdn.net/v/t39.30808-6/557549226_24144989655174596_4160472066960503609_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=KlI5x4N4ia0Q7kNvwF_O123&_nc_oc=AdnuecnOfAh3W1kf9RnAj_hyp3F8YdMf7HRzDHMKVPh2tdfQan-BERqAW1by5KiLi3c&_nc_zt=23&_nc_ht=scontent.fbkk12-4.fna&_nc_gid=sjMDe_JWR_Ff5FyxdC9nyw&oh=00_Afk3QJCxZrwlqAIWLEiA2Wh1JuLhUj5QXWe6tpiQxNNAiA&oe=695458BE"  style="max-width:100%; height:auto;">
+
+  </h1>
+
+  <p>我们知道的密码💖</p>
+
+  <div class="code-input">
+    <input maxlength="1" type="text" oninput="moveNext(this,0)">
+    <input maxlength="1" type="text" oninput="moveNext(this,1)">
+    <input maxlength="1" type="text" oninput="moveNext(this,2)">
+    <input maxlength="1" type="text" oninput="moveNext(this,3)">
+    <input maxlength="1" type="text" oninput="moveNext(this,4)">
+    <input maxlength="1" type="text" oninput="moveNext(this,5)">
+  </div>
+
+  <button onclick="checkCode()">打开呀～ </button>
+  <div class="error" id="error">密码不对啊 ，我会生气啦😤 💔</div>
+</div>
+
+<!-- หน้าเซอร์ไพรส์หลายหน้า -->
+<div class="box surprisePage" id="surprisePage1">
+  <img src="https://scontent.fbkk8-2.fna.fbcdn.net/v/t39.30808-6/604731129_24917020434638177_7149731805035334258_n.jpg?stp=cp6_dst-jpg_s565x565_tt6&_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=dvqJ7SlZOBoQ7kNvwFOQgY_&_nc_oc=AdlvjYByfgDx2DlJ6H4HWzeXf1THu9sGTq5WVTZVIXivar4MhGyBUWn5xFVtzLMxJvw&_nc_zt=23&_nc_ht=scontent.fbkk8-2.fna&_nc_gid=A4D_av430j0owm71Tu2hvw&oh=00_Afksw0ABcRq_6eyQMCF6gg9QCOcl98QfIB28DnNIeSXoGQ&oe=695456DF" alt="แฟนของฉัน" class="profile">
+  <h1>新年快乐🎆～～💖</h1>
+  <p>谢谢你，新年有你是我最好的礼物🎁</p>
+  <button onclick="nextPage()">next ➡️</button>
+</div>
+
+<div class="box surprisePage" id="surprisePage2">
+  
+  <h1>宝贝～ 🌹</h1>
+  <p>有你在我真的真的很开心，谢谢你有我也谢谢我自己能找到你💕</p>
+  <button onclick="nextPage()">next ➡️</button>
+</div>
+
+<div class="box surprisePage" id="surprisePage3">
+  <img src="https://scontent.fbkk13-3.fna.fbcdn.net/v/t39.30808-6/602367526_24917106604629560_5196870906133511197_n.jpg?stp=dst-jpg_p526x296_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_ohc=wheOdvzVMGkQ7kNvwEtrb69&_nc_oc=Adm3eR94WikZ0Kv83gF3k8Dw92fbi6bHvDu94bBJgxPNi5pqRsIFHzfdcP-yDILwryE&_nc_zt=23&_nc_ht=scontent.fbkk13-3.fna&_nc_gid=xaquzpfYxHgNn9PdS9CYJg&oh=00_AfnZBIUzcClwW7GPqyiKMGUFfBd1A8Jvzt-HDeZTsX1OOw&oe=6954763B" alt="แฟนของฉัน" class="profile">
+  <h1>宝贝我爱你 💖</h1>
+  <p>我希望未来的每一年都有你在💝</p>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const CORRECT_CODE = "251115"; // รหัส
+const pages = ["surprisePage1","surprisePage2","surprisePage3"];
+let currentPage = 0;
+
+function moveNext(el, index) {
+  if (el.value.length === 1) {
+    const inputs = document.querySelectorAll(".code-input input");
+    if (index < inputs.length - 1) {
+      inputs[index + 1].focus();
+    }
+  }
+}
+
+function checkCode() {
+  const inputs = document.querySelectorAll(".code-input input");
+  let code = "";
+  inputs.forEach(i => code += i.value);
+
+  if (code === CORRECT_CODE) {
+    document.getElementById("lockPage").style.display = "none";
+    showNextPage();
+    createHearts();
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+function showNextPage() {
+  if(currentPage < pages.length){
+    document.getElementById(pages[currentPage]).style.display = "block";
+    currentPage++;
+  }
+}
+
+function nextPage(){
+  if(currentPage-1 >=0){
+    document.getElementById(pages[currentPage-1]).style.display = "none";
+  }
+  showNextPage();
+}
+
+function createHearts() {
+  const container = document.getElementById("hearts");
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (16 + Math.random() * 24) + "px";
+    h.style.animationDuration = (4 + Math.random() * 4) + "s";
+    container.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
